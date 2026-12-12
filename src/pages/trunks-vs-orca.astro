@@ -1,0 +1,256 @@
+---
+import Base from '../layouts/Base.astro';
+
+const releases = 'https://github.com/soylegendario/trunks/releases';
+
+const rows = [
+  {
+    topic: 'What it is',
+    trunks: 'A terminal workspace organised around Git worktrees. Deliberately not an IDE.',
+    orca: 'An "agent development environment" that it also calls an agent IDE.',
+  },
+  {
+    topic: 'Worktrees',
+    trunks: 'First-class. Open as many terminals as you need, kept inside each worktree.',
+    orca: 'Runs each coding agent in its own worktree.',
+  },
+  {
+    topic: 'Running AI agents',
+    trunks:
+      'You run Claude Code, Codex, Aider or any CLI yourself in a normal shell. Trunks does not orchestrate agents or intercept prompts.',
+    orca: 'Runs Claude Code, Codex and other agents in parallel, with bots and scheduled automations.',
+  },
+  {
+    topic: 'Integrations',
+    trunks: 'None by design: local-first, no cloud dependencies.',
+    orca: 'Bots you can hand jobs to from Slack, Linear or GitHub, plus a browser and plugins.',
+  },
+  {
+    topic: 'Mobile',
+    trunks: 'No.',
+    orca: 'Companion apps for iOS and Android.',
+  },
+  {
+    topic: 'Platforms',
+    trunks: 'macOS (Apple Silicon), Windows, Linux.',
+    orca: 'macOS, Windows, Linux.',
+  },
+  {
+    topic: 'Licence and price',
+    trunks: 'Free and open source (GPL-3.0).',
+    orca: 'Free and open source (MIT).',
+  },
+];
+
+const chooseOrca = [
+  'You want your coding agents orchestrated for you, running in parallel.',
+  'You want bots that take jobs from Slack, Linear or GitHub.',
+  'You want scheduled automations, or a mobile companion app.',
+];
+
+const chooseTrunks = [
+  'You prefer to run your agents yourself, in plain terminals.',
+  'You want many terminals per worktree, organised and restored after a restart or crash.',
+  'You want nothing between you and your shell: local-first, no cloud, no prompt interception.',
+  'You want a small, focused tool rather than an IDE.',
+];
+---
+
+<Base
+  title="Trunks vs Orca: a lighter Orca IDE alternative"
+  description="Compare Trunks and Orca: Trunks is a free, open source terminal workspace for Git worktrees, a lighter alternative to the Orca agent IDE."
+  path="trunks-vs-orca/"
+>
+  <article class="section container vs">
+    <span class="eyebrow">Comparison</span>
+    <h1>Trunks vs Orca: a lighter alternative to the Orca agent IDE</h1>
+
+    <p class="lead">
+      <a href="https://orca.dev/" target="_blank" rel="noopener noreferrer">Orca</a> describes itself as an
+      agent IDE for running many coding agents in parallel, each in its own worktree. Trunks is for
+      developers who want something smaller: a terminal workspace organised around Git worktrees, where
+      you run whichever CLI or agent you like yourself.
+    </p>
+
+    <p class="disclaimer">
+      Trunks is not affiliated with Orca. Facts about Orca are taken from{' '}
+      <a href="https://orca.dev/" target="_blank" rel="noopener noreferrer">orca.dev</a> as of December 2026
+      and may change. Orca does more than Trunks; this page is about which one fits how you work.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Trunks</th><th scope="col">Orca</th></tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((r) => (
+              <tr>
+                <th scope="row">{r.topic}</th>
+                <td>{r.trunks}</td>
+                <td>{r.orca}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="choose">
+      <section>
+        <h2>Choose Orca if…</h2>
+        <ul>{chooseOrca.map((t) => <li>{t}</li>)}</ul>
+      </section>
+      <section class="mine">
+        <h2>Choose Trunks if…</h2>
+        <ul>{chooseTrunks.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    </div>
+
+    <p class="note">
+      Trunks is a pre-release (v0.1.x) and its builds are not code-signed yet.
+    </p>
+
+    <div class="actions">
+      <a class="button button--primary" href={releases} target="_blank" rel="noopener noreferrer">
+        Download Trunks
+      </a>
+      <a class="button button--secondary" href="https://orca.dev/" target="_blank" rel="noopener noreferrer">
+        Visit Orca ↗
+      </a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .vs {
+    max-width: 960px;
+  }
+
+  h1 {
+    margin: 16px 0 24px;
+    font-size: clamp(30px, 4.5vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+  }
+
+  .lead {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .lead a,
+  .disclaimer a {
+    color: var(--accent-2);
+  }
+
+  .disclaimer {
+    margin: 0 0 36px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--accent);
+    background: #ffffff08;
+    color: #d8cfe8;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+
+  th,
+  td {
+    padding: 14px 18px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.55;
+  }
+
+  thead th {
+    color: var(--accent-2);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  tbody th {
+    width: 17%;
+    color: #fff;
+    font-weight: 650;
+  }
+
+  td {
+    color: #d8cfe8;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .choose {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 36px 0 24px;
+  }
+
+  .choose section {
+    padding: 24px 26px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #ffffff08;
+  }
+
+  .choose .mine {
+    border-color: #a14aff80;
+    background: #1b1238;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 20px;
+    color: #d8cfe8;
+    line-height: 1.7;
+  }
+
+  .note {
+    color: #9288a8;
+    font-size: 13px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  @media (max-width: 800px) {
+    .choose {
+      grid-template-columns: 1fr;
+    }
+
+    h1 {
+      letter-spacing: -1px;
+    }
+  }
+</style>

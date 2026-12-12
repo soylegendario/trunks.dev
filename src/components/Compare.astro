@@ -1,0 +1,64 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section id="compare" class="container compare">
+  <a class="banner" href={`${base}/trunks-vs-orca/`}>
+    <span class="text">
+      <strong>Comparing agent IDEs?</strong>
+      <span>See how Trunks differs from Orca, and when each one fits.</span>
+    </span>
+    <span class="cta">Trunks vs Orca →</span>
+  </a>
+</section>
+
+<style>
+  .compare {
+    padding-bottom: 8px;
+  }
+
+  .banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 26px;
+    text-decoration: none;
+    background: #1b1238;
+    border: 1px solid #a14aff60;
+    border-radius: 14px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .banner:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .text strong {
+    color: #fff;
+    font-size: 17px;
+  }
+
+  .cta {
+    flex-shrink: 0;
+    color: var(--accent-2);
+    font-weight: 650;
+    font-size: 15px;
+  }
+
+  @media (max-width: 650px) {
+    .banner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -9,6 +9,8 @@ const css = readdirSync(cssDir)
   .filter((f) => f.endsWith('.css'))
   .map((f) => readFileSync(new URL(f, cssDir), 'utf8'))
   .join('\n');
+const inlineCss = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+const allCss = `${css}\n${inlineCss}`;
 const RELEASES = 'https://github.com/soylegendario/trunks/releases';
 
 test('logo link respects base', () => {
@@ -66,8 +68,8 @@ test('terminal has static fallback', () => {
 });
 
 test('reduced motion rule present', () => {
-  assert.ok((html + css).includes('prefers-reduced-motion'));
-  assert.match(css, /prefers-reduced-motion:\s*reduce\)[\s\S]*?animation:\s*none/);
+  assert.ok(allCss.includes('prefers-reduced-motion'));
+  assert.match(allCss, /prefers-reduced-motion:\s*reduce\)[\s\S]*?animation:\s*none/);
 });
 
 test('pre-release tag', () => {
@@ -182,7 +184,7 @@ test('terminal markup shows several terminals inside each worktree', () => {
 });
 
 test('terminal hidden state lives only in keyframes, so reduced motion shows everything', () => {
-  const base = css.replace(/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
+  const base = allCss.replace(/@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '');
   assert.ok(!/opacity:\s*0(?![.\d])/.test(base), 'a base rule hides content with opacity:0');
   assert.ok(!/(^|[;{\s])width:\s*0(?![.\d%a-z])/.test(base), 'a base rule collapses width to 0');
 });

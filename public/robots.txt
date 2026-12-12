@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://soylegendario.github.io/trunks.dev/sitemap.xml

@@ -1,52 +1,37 @@
 ---
-import '../styles/global.css';
-import Meta from '../components/Meta.astro';
-import Header from '../components/Header.astro';
+import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Pain from '../components/Pain.astro';
 import Product from '../components/Product.astro';
 import Bento from '../components/Bento.astro';
+import Compare from '../components/Compare.astro';
 import Download from '../components/Download.astro';
-import Footer from '../components/Footer.astro';
 
+const site = `${Astro.site?.origin ?? 'https://soylegendario.github.io'}${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Trunks',
+  description:
+    'A free, open source, local-first desktop terminal workspace that keeps your terminals organised inside each Git worktree.',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'macOS, Windows, Linux',
+  url: site,
+  downloadUrl: 'https://github.com/soylegendario/trunks/releases',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <Meta
-      title="Trunks — Your workspace. Your flow."
-      description="Trunks — Your workspace. Your flow. A terminal workspace built for developers."
-    />
-  </head>
-
-  <body>
-    <main class="landing">
-      <Header />
-
-      <Hero />
-
-      <Pain />
-      <Product />
-      <Bento />
-      <Download />
-
-      <Footer />
-    </main>
-  </body>
-</html>
-
-<style>
-  .landing {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    background:
-      radial-gradient(ellipse at 50% 12%, #29145c 0%, transparent 50%),
-      var(--bg);
-  }
-
-  .landing > :global(footer) {
-    margin-top: auto;
-  }
-</style>
+<Base
+  title="Trunks — A terminal workspace for Git worktrees"
+  description="Trunks is a free, open source, local-first desktop app that keeps your terminals organised inside each Git worktree. Run Claude Code, Codex or any CLI."
+  jsonLd={jsonLd}
+>
+  <Hero />
+  <Pain />
+  <Product />
+  <Bento />
+  <Compare />
+  <Download />
+</Base>
