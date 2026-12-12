@@ -60,11 +60,17 @@ test('primary cta works without js', () => {
   assert.equal(cta[1].replace(/<[^>]+>/g, '').trim(), 'Download');
 });
 
-test('terminal has static fallback', () => {
-  const term = html.match(/<div[^>]*class="terminal[^"]*"[\s\S]*?<\/section>/);
-  assert.ok(term, 'terminal not found');
-  assert.ok(term[0].includes('git worktree add'));
-  assert.ok(term[0].includes('terminals'));
+const appWindow = () => {
+  const m = html.match(/<div[^>]*class="app-window[^"]*"[\s\S]*?<\/section>/);
+  assert.ok(m, 'app window not found in hero');
+  return m[0];
+};
+
+test('app window mimics the real layout', () => {
+  const w = appWindow();
+  for (const t of ['PROJECTS', 'Add Project', 'RUNNING', 'primary', 'Git', 'Commits', 'Files']) {
+    assert.ok(w.includes(t), `missing "${t}"`);
+  }
 });
 
 test('reduced motion rule present', () => {
@@ -94,7 +100,21 @@ test('screenshot uses base path', () => {
   const img = html.match(/<img[^>]*trunks_concept\.png[^>]*>/);
   assert.ok(img, 'screenshot not found');
   assert.match(img[0], /src="\/trunks\.dev\/trunks_concept\.png"/);
-  assert.ok(section('product').includes('trunks_concept.png'));
+});
+
+test('hero showcase overlays the animated window on the backdrop image', () => {
+  const stage = html.match(/<div[^>]*class="stage[^"]*"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(stage, 'stage not found in hero');
+  const imgAt = stage.indexOf('trunks_concept.png');
+  const overlayAt = stage.search(/class="overlay/);
+  const windowAt = stage.indexOf('class="app-window');
+  assert.ok(imgAt >= 0 && overlayAt > imgAt && windowAt > overlayAt, 'expected image, then overlay, then app window');
+  assert.ok(!html.includes('id="product"'), 'redundant product section still present');
+});
+
+test('desktop overlay scales with the backdrop using container units', () => {
+  assert.ok(allCss.includes('atan2'), 'scaling rule missing');
+  assert.match(allCss, /@supports[^{]*atan2/);
 });
 
 test('bento has six cards', () => {
@@ -171,16 +191,22 @@ test('cta labels Windows and Linux', () => {
   assert.equal(ctaLabel(UA.linux), 'Download for Linux');
 });
 
-test('terminal markup shows several terminals inside each worktree', () => {
-  const term = html.match(/<div[^>]*class="terminal[^"]*"[\s\S]*?<\/div><\/div>/);
-  assert.ok(term, 'terminal block not found');
-  const rows = term[0].split(/<p[^>]*class="[^"]*\brow\b/).slice(1);
-  assert.equal(rows.length, 3, 'expected 3 worktree rows');
-  for (const r of rows) {
-    const tabs = (r.match(/class="[^"]*\btab\b/g) || []).length;
-    assert.ok(tabs >= 2, `a worktree row has only ${tabs} terminal(s)`);
-  }
-  assert.ok(term[0].includes('git worktree add ../feat-login'));
+test('app window shows several terminal sessions inside one worktree', () => {
+  const w = appWindow();
+  const tabs = (w.match(/class="[^"]*\bsession-tab\b/g) || []).length;
+  assert.ok(tabs >= 3, `expected >= 3 session tabs, got ${tabs}`);
+  assert.ok((w.match(/class="[^"]*\bworktree\b/g) || []).length >= 2, 'expected >= 2 worktrees');
+});
+
+test('app window only shows invented data', () => {
+  const w = appWindow();
+  const allowedProjects = ['my-app', 'billing-api', 'design-system', 'docs-site', 'mobile-client'];
+  const shown = [...w.matchAll(/class="[^"]*\bproject-name\b[^"]*"[^>]*>([^<]+)</g)].map((m) => m[1].trim());
+  assert.ok(shown.length >= 4, 'expected several projects');
+  for (const n of shown) assert.ok(allowedProjects.includes(n), `unexpected project name "${n}"`);
+  const text = w.replace(/<[^>]+>/g, ' ');
+  assert.ok(!/\/(Users|home)\//.test(text), 'a real-looking home path is shown');
+  assert.ok(!/[A-Z]{1,3}\d{3,}-\d+/.test(text), 'a ticket-like id is shown');
 });
 
 test('terminal hidden state lives only in keyframes, so reduced motion shows everything', () => {

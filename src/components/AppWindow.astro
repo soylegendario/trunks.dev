@@ -1,0 +1,518 @@
+---
+// Everything shown here is invented demo data. Never paste real repo names, paths or tickets.
+const projects = ['billing-api', 'design-system', 'docs-site', 'mobile-client'];
+
+const sessions = [
+  { name: 'Checkout flow', running: true },
+  { name: 'Run tests' },
+  { name: 'Dev server' },
+];
+
+const changes = [
+  { file: 'cart.ts', flag: 'M' },
+  { file: 'payment.ts', flag: 'M' },
+  { file: 'payment.test.ts', flag: 'A' },
+];
+---
+
+<div
+  class="app-window"
+  role="img"
+  aria-label="Trunks application window: projects and worktrees on the left, several terminal sessions in tabs in the centre, Git changes on the right"
+>
+  <div class="titlebar" aria-hidden="true">
+    <span class="ico">▤</span><span class="app">Trunks</span><span class="ico right">▤</span>
+  </div>
+
+  <div class="layout" aria-hidden="true">
+    <aside class="sidebar">
+      <div class="side-head">
+        <span class="label">PROJECTS</span>
+        <span class="head-actions">
+          <span class="sq">⟳</span><span class="sq">⚙</span><span class="add">+ Add Project</span>
+        </span>
+      </div>
+
+      <div class="project open">
+        <div class="project-row">
+          <span class="caret">▾</span>
+          <span class="project-name">my-app</span>
+          <span class="count">2</span>
+          <span class="row-actions">+ wt &nbsp;⟳ &nbsp;×</span>
+        </div>
+        <div class="worktree">
+          <span class="branch">⎇</span><span class="wt-name">main</span>
+          <span class="badge primary">primary</span><span class="badge hash">a1b2c3d</span>
+        </div>
+        <div class="worktree selected">
+          <span class="branch">⎇</span><span class="wt-name">feature/checkout</span>
+          <span class="badge hash">e4f5a6b</span>
+          <span class="wt-path">~/projects/my-app-checkout</span>
+        </div>
+        {
+          sessions.map((s) => (
+            <div class="session"><span class="dot"></span>{s.name}</div>
+          ))
+        }
+      </div>
+
+      {
+        projects.map((p) => (
+          <div class="project other">
+            <div class="project-row">
+              <span class="caret">▸</span>
+              <span class="project-name">{p}</span>
+              <span class="row-actions">+ wt &nbsp;⟳ &nbsp;×</span>
+            </div>
+          </div>
+        ))
+      }
+    </aside>
+
+    <div class="main">
+      <div class="tabbar">
+        {
+          sessions.map((s) => (
+            <span class:list={['session-tab', { active: s.running }]}>
+              <span class="dot"></span>{s.name}
+              {s.running && <span class="running">RUNNING</span>}
+            </span>
+          ))
+        }
+        <span class="plus">+</span>
+      </div>
+
+      <div class="term">
+        <p class="t-line cmd-line">
+          <span class="prompt">$</span>
+          <span class="cmd">npm test -- checkout</span><span class="cursor"></span>
+        </p>
+        <p class="t-line out" style="--d: 1.8s">PASS &nbsp;src/checkout/cart.test.ts</p>
+        <p class="t-line out" style="--d: 2.1s">PASS &nbsp;src/checkout/payment.test.ts</p>
+        <p class="t-line out" style="--d: 2.4s">Tests: 24 passed, 24 total</p>
+        <p class="t-line note" style="--d: 3s">● Added retry with backoff to the payment client</p>
+        <p class="t-line out" style="--d: 3.3s">&nbsp;&nbsp;3 files changed, +48 −6</p>
+      </div>
+    </div>
+
+    <aside class="git">
+      <div class="git-tabs"><span class="on">Git</span><span>Commits</span><span>Files</span></div>
+      <div class="changes">
+        <p class="g-title">CHANGES</p>
+        {
+          changes.map((c, i) => (
+            <p class="change" style={`--d: ${3.6 + i * 0.25}s`}>
+              <span class={`flag flag-${c.flag}`}>{c.flag}</span>{c.file}
+            </p>
+          ))
+        }
+      </div>
+    </aside>
+  </div>
+</div>
+
+<style>
+  .app-window {
+    container-type: inline-size;
+    width: 100%;
+    text-align: left;
+    background: #0b0916;
+    border: 1px solid #a14aff55;
+    border-radius: 12px;
+    box-shadow: 0 30px 110px #a14aff45;
+    overflow: hidden;
+    font-size: 12px;
+    color: #d8cfe8;
+  }
+
+  .titlebar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    background: #0f0c1e;
+    border-bottom: 1px solid var(--border);
+    font-weight: 650;
+    color: #fff;
+  }
+
+  .titlebar .right {
+    margin-left: auto;
+  }
+
+  .ico {
+    color: #9288a8;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 224px 1fr 156px;
+    min-height: 330px;
+  }
+
+  /* sidebar */
+  .sidebar {
+    padding: 10px;
+    background: #0e0b1b;
+    border-right: 1px solid var(--border);
+  }
+
+  .side-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .label {
+    color: #9288a8;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 10px;
+  }
+
+  .head-actions {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .sq {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    background: #ffffff12;
+    font-size: 11px;
+  }
+
+  .add {
+    white-space: nowrap;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #8d43ed;
+    color: #fff;
+    font-weight: 650;
+    font-size: 10px;
+  }
+
+  .project {
+    margin-bottom: 6px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff05;
+  }
+
+  .project-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 9px;
+  }
+
+  .caret {
+    color: #7d7394;
+    font-size: 9px;
+  }
+
+  .project-name {
+    font-weight: 650;
+    color: #fff;
+  }
+
+  .count {
+    padding: 0 5px;
+    border-radius: 8px;
+    background: #ffffff14;
+    font-size: 9px;
+  }
+
+  .row-actions {
+    margin-left: auto;
+    color: #7d7394;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .worktree {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 3px 6px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: #ffffff08;
+  }
+
+  .worktree.selected {
+    border: 1px solid #8d43ed;
+    background: #8d43ed18;
+  }
+
+  .branch {
+    color: var(--accent-2);
+  }
+
+  .wt-name {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .badge {
+    padding: 0 5px;
+    border-radius: 4px;
+    font-size: 9px;
+  }
+
+  .badge.primary {
+    border: 1px solid #3fae6a;
+    color: #7ee0a0;
+    background: #3fae6a1c;
+  }
+
+  .badge.hash {
+    background: #ffffff14;
+    color: #9288a8;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  }
+
+  .wt-path {
+    flex-basis: 100%;
+    color: #7d7394;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 9.5px;
+  }
+
+  .session {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 2px 6px 6px 22px;
+    padding-left: 6px;
+    border-left: 2px solid #8d43ed;
+    color: #cfc6e4;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #54d17f;
+    flex-shrink: 0;
+  }
+
+  /* main */
+  .main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #090714;
+  }
+
+  .tabbar {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--border);
+    background: #0d0a1a;
+    overflow: hidden;
+  }
+
+  .session-tab {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    color: #9288a8;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+
+  .session-tab.active {
+    color: #fff;
+    border-bottom-color: #8d43ed;
+  }
+
+  .running {
+    padding: 0 5px;
+    border-radius: 4px;
+    background: #54d17f26;
+    color: #7ee0a0;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .plus {
+    padding: 9px 12px;
+    color: #9288a8;
+  }
+
+  .term {
+    flex: 1;
+    padding: 14px 18px;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 12px;
+    overflow: hidden;
+  }
+
+  .t-line {
+    margin: 0 0 8px;
+    white-space: nowrap;
+    color: #cfc6e4;
+  }
+
+  .prompt {
+    margin-right: 8px;
+    color: #9be08f;
+  }
+
+  .cmd {
+    display: inline-block;
+    vertical-align: bottom;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 20ch;
+    color: #fff;
+    animation: type 1.2s steps(20) 0.3s both;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 7px;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: var(--accent-2);
+    animation: blink 1s steps(1) infinite;
+  }
+
+  .out,
+  .note,
+  .change {
+    animation: reveal 0.45s ease-out var(--d) both;
+  }
+
+  .out {
+    color: #9288a8;
+  }
+
+  .note {
+    color: #fff;
+  }
+
+  /* git panel */
+  .git {
+    border-left: 1px solid var(--border);
+    background: #0e0b1b;
+  }
+
+  .git-tabs {
+    display: flex;
+    justify-content: space-around;
+    padding: 9px 4px 0;
+    border-bottom: 1px solid var(--border);
+    color: #7d7394;
+  }
+
+  .git-tabs span {
+    padding-bottom: 8px;
+    border-bottom: 2px solid transparent;
+  }
+
+  .git-tabs .on {
+    color: #fff;
+    border-bottom-color: #8d43ed;
+  }
+
+  .changes {
+    padding: 12px;
+  }
+
+  .g-title {
+    margin: 0 0 8px;
+    color: #7d7394;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .change {
+    margin: 0 0 7px;
+    font-size: 11px;
+    word-break: break-all;
+    color: #cfc6e4;
+  }
+
+  .flag {
+    display: inline-block;
+    width: 14px;
+    margin-right: 6px;
+    font-weight: 700;
+  }
+
+  .flag-M {
+    color: #e0b24f;
+  }
+
+  .flag-A {
+    color: #54d17f;
+  }
+
+  @keyframes type {
+    from {
+      width: 0;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  }
+
+  @container (max-width: 700px) {
+    .layout {
+      grid-template-columns: 200px 1fr;
+    }
+
+    .git {
+      display: none;
+    }
+  }
+
+  @container (max-width: 520px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .other {
+      display: none;
+    }
+
+    .sidebar {
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .row-actions {
+      display: none;
+    }
+
+    .tabbar {
+      overflow-x: auto;
+    }
+
+    .term {
+      font-size: 11px;
+      overflow-x: auto;
+    }
+  }
+</style>
