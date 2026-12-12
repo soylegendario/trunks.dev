@@ -1,0 +1,101 @@
+---
+import Terminal from './Terminal.astro';
+
+const github = 'https://github.com/soylegendario/trunks';
+const releases = `${github}/releases`;
+---
+
+<section class="hero container">
+  <span class="eyebrow">Open source · Pre-release v0.1.x</span>
+
+  <h1>Many worktrees. Many terminals.<br /><span class="grad">Zero chaos.</span></h1>
+
+  <p class="lead">
+    Open as many terminals as you need. Trunks keeps them organised inside each worktree, so branches
+    never get mixed.
+  </p>
+
+  <div class="actions">
+    <a id="download-cta" class="button button--primary" href={releases} target="_blank" rel="noopener noreferrer">Download</a>
+    <a class="button button--secondary" href={github} target="_blank" rel="noopener noreferrer">View on GitHub</a>
+  </div>
+
+  <p class="platforms">Free &amp; open source · macOS · Windows · Linux</p>
+
+  <Terminal />
+</section>
+
+<script is:inline>
+  (function () {
+    var ua = navigator.userAgent;
+    var os = null;
+    var touch = navigator.maxTouchPoints > 1;
+    if (/iPhone|iPad|iPod|Android/i.test(ua)) os = null;
+    else if (/Macintosh|Mac OS X/i.test(ua) && !touch) os = 'macOS';
+    else if (/Windows/i.test(ua)) os = 'Windows';
+    else if (/Linux|X11/i.test(ua)) os = 'Linux';
+    var cta = document.getElementById('download-cta');
+    if (os && cta) {
+      cta.textContent = 'Download for ' + os + (os === 'macOS' ? ' (Apple Silicon)' : '');
+      cta.setAttribute('data-os', os);
+    }
+  })();
+</script>
+
+<style>
+  .hero {
+    padding-top: 72px;
+    padding-bottom: 64px;
+    text-align: center;
+  }
+
+  h1 {
+    margin: 20px 0;
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+  }
+
+  .grad {
+    background: linear-gradient(110deg, #a468ff, #e07bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .lead {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 32px 0 14px;
+  }
+
+  .platforms {
+    margin: 0 0 48px;
+    color: #9288a8;
+    font-size: 13px;
+  }
+
+  @media (max-width: 650px) {
+    .hero {
+      padding-top: 48px;
+    }
+
+    h1 {
+      letter-spacing: -1.5px;
+    }
+
+    .lead {
+      font-size: 15px;
+    }
+  }
+</style>

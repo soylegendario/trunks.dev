@@ -1,0 +1,124 @@
+---
+const before = [
+  'Loose terminal windows you can never tell apart',
+  'Hand-managed tmux sessions per branch',
+  'Tabs and processes lost after a reboot or crash',
+];
+const after = [
+  'Every worktree owns its own terminal tabs',
+  'Switch branch, switch context. Nothing mixes',
+  'Layout restored on reopen, with no ghost shells',
+];
+---
+
+<section id="problem" class="section container pain">
+  <span class="eyebrow">The problem</span>
+  <h2>12 branches. 9 terminals.<br /><span class="grad">Which one was the bug?</span></h2>
+
+  <div class="cols">
+    <div class="col col--before">
+      <h3>Before</h3>
+      <ul>{before.map((t) => <li>{t}</li>)}</ul>
+    </div>
+    <div class="col col--after">
+      <h3>With Trunks</h3>
+      <ul>{after.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pain {
+    text-align: center;
+  }
+
+  h2 {
+    margin: 16px 0 40px;
+    font-size: clamp(30px, 4.5vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+  }
+
+  .grad {
+    background: linear-gradient(110deg, #a468ff, #e07bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    text-align: left;
+  }
+
+  .col {
+    padding: 28px;
+    border-radius: 14px;
+  }
+
+  .col--before {
+    background: #2a0f1c;
+    border: 1px solid #f4546a40;
+  }
+
+  .col--after {
+    background: #1b1238;
+    border: 1px solid #a14aff80;
+    box-shadow: 0 10px 50px #a14aff25;
+  }
+
+  h3 {
+    margin: 0 0 16px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .col--before h3 {
+    color: #ff7d8f;
+  }
+
+  .col--after h3 {
+    color: var(--accent-2);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding: 9px 0 9px 26px;
+    color: #d8cfe8;
+    line-height: 1.5;
+  }
+
+  li::before {
+    position: absolute;
+    left: 0;
+  }
+
+  .col--before li::before {
+    content: '✕';
+    color: #ff7d8f;
+  }
+
+  .col--after li::before {
+    content: '✓';
+    color: #9be08f;
+  }
+
+  @media (max-width: 650px) {
+    .cols {
+      grid-template-columns: 1fr;
+    }
+
+    h2 {
+      letter-spacing: -1px;
+    }
+  }
+</style>

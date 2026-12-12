@@ -1,0 +1,190 @@
+---
+const worktrees = [
+  {
+    name: 'feat-login',
+    tabs: [{ cmd: 'claude', live: true }, { cmd: 'cargo test', live: true }, { cmd: 'zsh' }],
+  },
+  { name: 'main', tabs: [{ cmd: 'npm run dev', live: true }, { cmd: 'tail -f app.log', live: true }] },
+  { name: 'fix-crash', tabs: [{ cmd: 'lazygit' }, { cmd: 'zsh' }] },
+];
+---
+
+<div class="terminal" role="img" aria-label="Animated example: Trunks showing one terminal session per git worktree, each running its own command">
+  <div class="bar">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="title">trunks — ~/projects/app</span>
+  </div>
+  <div class="body" aria-hidden="true">
+    <p class="line">
+      <span class="prompt">$</span>
+      <span class="cmd">git worktree add ../feat-login</span><span class="cursor"></span>
+    </p>
+    {
+      worktrees.map((w, i) => (
+        <p class="line row" style={`--d: ${1.9 + i * 0.45}s`}>
+          <span class="arrow">▸</span>
+          <span class="name">{w.name}</span>
+          <span class="tabs">
+            {w.tabs.map((t) => (
+              <span class:list={['tab', { live: t.live }]}>{t.cmd}</span>
+            ))}
+          </span>
+          <span class="count">{w.tabs.length} terminals</span>
+        </p>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .terminal {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: left;
+    background: #07050f;
+    border: 1px solid #a14aff55;
+    border-radius: 12px;
+    box-shadow: 0 25px 90px #a14aff40;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 14px;
+    overflow: hidden;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 14px;
+    background: #14102b;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ffffff25;
+  }
+
+  .title {
+    margin-left: 10px;
+    color: #9288a8;
+    font-size: 12px;
+  }
+
+  .body {
+    padding: 18px 20px 22px;
+    overflow-x: auto;
+  }
+
+  .line {
+    margin: 0 0 10px;
+    color: #e6defa;
+    white-space: nowrap;
+  }
+
+  .prompt {
+    color: #9be08f;
+    margin-right: 8px;
+  }
+
+  .cmd {
+    display: inline-block;
+    vertical-align: bottom;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 30ch;
+    animation: type 1.5s steps(30) 0.2s both;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: var(--accent-2);
+    animation: blink 1s steps(1) infinite;
+  }
+
+  .row {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    animation: reveal 0.5s ease-out var(--d) both;
+  }
+
+  .arrow,
+  .name {
+    color: var(--accent-2);
+  }
+
+  .name {
+    min-width: 9ch;
+  }
+
+  .tabs {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tab {
+    padding: 1px 9px;
+    border: 1px solid #ffffff22;
+    border-radius: 6px;
+    background: #ffffff0a;
+    color: #cfc6e4;
+    font-size: 0.92em;
+  }
+
+  .tab.live::before {
+    content: '● ';
+    color: #9be08f;
+  }
+
+  .count {
+    color: #9288a8;
+    white-space: nowrap;
+  }
+
+  @keyframes type {
+    from {
+      width: 0;
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @media (max-width: 650px) {
+    .terminal {
+      font-size: 12px;
+    }
+
+    .row {
+      flex-wrap: wrap;
+      row-gap: 6px;
+    }
+
+    .tabs {
+      flex-basis: 100%;
+      order: 3;
+    }
+
+    .count {
+      margin-left: auto;
+    }
+  }
+</style>

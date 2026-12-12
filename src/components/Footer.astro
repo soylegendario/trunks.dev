@@ -1,0 +1,40 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const github = 'https://github.com/soylegendario/trunks';
+---
+
+<footer class="footer container">
+  <span>© {new Date().getFullYear()} Trunks</span>
+  <span>
+    Built for developers. <a href={`${base}/trunks-vs-orca/`}>Trunks vs Orca</a>
+  </span>
+  <a href={github} target="_blank" rel="noopener noreferrer">Open source on GitHub ↗</a>
+</footer>
+
+<style>
+  .footer {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-top: 1px solid var(--border);
+    color: #9288a8;
+    font-size: 12px;
+  }
+
+  .footer a {
+    color: #c58aff;
+    text-decoration: none;
+  }
+
+  @media (max-width: 650px) {
+    .footer {
+      padding-top: 22px;
+      padding-bottom: 22px;
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>

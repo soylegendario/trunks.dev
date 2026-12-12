@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import Meta from '../components/Meta.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, path = '', jsonLd } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Meta title={title} description={description} path={path} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+
+  <body>
+    <main class="landing">
+      <Header />
+      <slot />
+      <Footer />
+    </main>
+  </body>
+</html>
+
+<style>
+  .landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(ellipse at 50% 12%, #29145c 0%, transparent 50%),
+      var(--bg);
+  }
+
+  .landing > :global(footer) {
+    margin-top: auto;
+  }
+</style>
