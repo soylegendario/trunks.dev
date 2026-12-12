@@ -1,0 +1,83 @@
+---
+import AppWindow from './AppWindow.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="stage">
+  <img
+    class="backdrop"
+    src={`${base}/trunks_concept.png`}
+    alt="Trunks. Your workspace. Your flow."
+    width="1672"
+    height="941"
+    fetchpriority="high"
+  />
+  <div class="overlay">
+    <AppWindow />
+  </div>
+</div>
+
+<style>
+  .stage {
+    position: relative;
+    max-width: 1046px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #1a1038;
+    border: 1px solid #a14aff40;
+    box-shadow: 0 30px 120px #a14aff40;
+    container-type: inline-size;
+  }
+
+  /* Narrow screens (and browsers without trig functions): the image is a banner with the logo,
+     and the app window sits below it at its natural size. */
+  .backdrop {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1672 / 315;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .overlay {
+    position: relative;
+    margin-top: 4px;
+    padding: 0 12px 14px;
+  }
+
+  /* Wide screens: the window is drawn at a fixed design size and scaled to sit exactly on top of
+     the small window baked into the image. */
+  @media (min-width: 1000px) {
+    @supports (transform: scale(tan(atan2(10px, 10px)))) {
+      .backdrop {
+        aspect-ratio: auto;
+        object-fit: initial;
+      }
+
+      .overlay {
+        position: absolute;
+        left: 17.5%;
+        top: 33.8%;
+        width: 65%;
+        aspect-ratio: 820 / 400;
+        margin: 0;
+        padding: 0;
+      }
+
+      .overlay > :global(.app-window) {
+        width: 820px;
+        height: 400px;
+        transform-origin: 0 0;
+        transform: scale(tan(atan2(65cqw, 820px)));
+      }
+
+      .overlay :global(.layout) {
+        min-height: 0;
+        height: calc(100% - 36px);
+      }
+    }
+  }
+</style>
