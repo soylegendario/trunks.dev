@@ -98,3 +98,10 @@ test('home links to the comparison page from the page body, not only the footer'
   assert.ok(body.includes('href="/trunks.dev/trunks-vs-orca/"'), 'no visible link outside the footer');
   assert.match(body, /Trunks vs Orca/);
 });
+
+test('home carries the Google Search Console verification tag', () => {
+  const t = tag(home, /<meta[^>]*name="google-site-verification"[^>]*>/);
+  assert.ok(t, 'verification meta tag missing from the home page head');
+  assert.match(t, /content="lB3X2cPu3Zfyj0PToZxKeKlfEfUaHxgarrDsNyd7V-w"/);
+  assert.ok(home.indexOf(t) < home.indexOf('</head>'), 'tag must be inside <head>');
+});
