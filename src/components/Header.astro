@@ -1,0 +1,59 @@
+---
+const base = import.meta.env.BASE_URL;
+const github = 'https://github.com/soylegendario/trunks';
+---
+
+<header class="header container">
+  <a href={base} class="brand">TRUNKS<span>.</span></a>
+
+  <a href={github} class="github-link" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.9 2.16 3.44 1.54.1-.73.39-1.22.71-1.5-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.27-2.6 5.21-5.08 5.49.4.35.76 1.02.76 2.06v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"
+      ></path>
+    </svg>
+    GitHub
+  </a>
+</header>
+
+<style>
+  .header {
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+  }
+
+  .brand span {
+    color: var(--accent);
+  }
+
+  .github-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #ddd6ef;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .github-link svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  @media (max-width: 650px) {
+    .header {
+      height: 70px;
+    }
+  }
+</style>

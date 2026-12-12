@@ -1,0 +1,124 @@
+---
+const cards = [
+  {
+    icon: '⎇',
+    title: 'Worktree-first',
+    wide: true,
+    text: 'Register your local repositories and move across their worktrees. Create and delete worktrees from the UI, with guards for uncommitted changes.',
+  },
+  {
+    icon: '⟳',
+    title: 'Survives crashes',
+    text: 'Layout and tabs persist in SQLite. After a reboot they come back marked [restored], with no ghost shells left running.',
+  },
+  {
+    icon: '▣',
+    title: 'Real terminals',
+    text: 'Native PTY sessions, not an imitation. vim, htop and lazygit run properly, with true colour and live resizing.',
+  },
+  {
+    icon: '±',
+    title: 'Git & file inspector',
+    wide: true,
+    text: 'Live status, syntax-highlighted diffs, per-worktree commit history and a light editor for existing files.',
+  },
+  {
+    icon: '⌂',
+    title: 'Local-first',
+    text: 'Trunks is local-first: everything runs on your machine, with no cloud dependency. Terminal snapshots are opt-in and off by default.',
+  },
+  {
+    icon: '✦',
+    title: 'Bring your own agent',
+    wide: true,
+    text: 'Run Claude Code, Codex or Aider in a normal shell. Trunks adds no AI lock-in and never intercepts your prompts.',
+  },
+];
+---
+
+<section id="features" class="section container features">
+  <span class="eyebrow">Features</span>
+  <h2>Built around how you actually work</h2>
+
+  <div class="grid">
+    {
+      cards.map((c) => (
+        <article class:list={['bento-card', { wide: c.wide }]}>
+          <span class="icon" aria-hidden="true">{c.icon}</span>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .features {
+    text-align: center;
+  }
+
+  h2 {
+    margin: 16px 0 40px;
+    font-size: clamp(28px, 4vw, 44px);
+    letter-spacing: -1.5px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    text-align: left;
+  }
+
+  .bento-card {
+    padding: 26px;
+    background: #ffffff08;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .bento-card:hover {
+    border-color: #a14aff80;
+    transform: translateY(-3px);
+  }
+
+  .wide {
+    grid-column: span 2;
+  }
+
+  .icon {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 14px;
+    border-radius: 9px;
+    background: #8d43ed30;
+    color: var(--accent-2);
+    font-size: 18px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  @media (max-width: 800px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+
+    .wide {
+      grid-column: auto;
+    }
+  }
+</style>
